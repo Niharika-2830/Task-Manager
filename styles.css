@@ -1,0 +1,92 @@
+:root {
+  --bg: #0b1020;
+  --panel: #121832;
+  --muted: #7d8db1;
+  --text: #e6ecff;
+  --accent: #4f7cff;
+  --accent-2: #6ef2c7;
+  --danger: #ff6b6b;
+  --border: rgba(255,255,255,0.08);
+  --shadow: 0 10px 30px rgba(0,0,0,0.35);
+}
+
+* { box-sizing: border-box; }
+
+html, body { height: 100%; }
+
+body {
+  margin: 0;
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+  color: var(--text);
+  background: radial-gradient(1200px 800px at 10% 10%, #0f1630, #090e1e), var(--bg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.app {
+  width: min(920px, 92vw);
+  margin: 48px auto 24px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02));
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+  padding: 24px;
+}
+
+.app__header h1 { margin: 0 0 4px; font-size: 28px; }
+.subtitle { margin: 0 0 16px; color: var(--muted); }
+
+.progress { display: grid; grid-template-columns: 1fr auto; gap: 12px; align-items: center; }
+.progress__bar {
+  width: 100%; height: 12px; background: #0f1430; border: 1px solid var(--border);
+  border-radius: 999px; overflow: hidden; position: relative;
+}
+.progress__bar-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--accent), var(--accent-2)); transition: width 220ms ease-out; }
+.progress__stats { display: flex; gap: 12px; align-items: baseline; color: var(--muted); }
+.progress__percent { font-weight: 700; color: var(--text); }
+
+.controls { display: grid; grid-template-columns: 1fr auto auto; gap: 12px; align-items: center; margin-top: 16px; }
+.task-form { display: flex; gap: 8px; }
+.task-form input {
+  flex: 1; padding: 12px 14px; border-radius: 10px; border: 1px solid var(--border);
+  background: #0f1430; color: var(--text); outline: none;
+}
+.task-form input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(79,124,255,0.25); }
+
+.filters { display: inline-flex; background: #0f1430; border: 1px solid var(--border); border-radius: 12px; padding: 4px; }
+.filter {
+  appearance: none; border: 0; background: transparent; color: var(--muted); padding: 8px 12px; border-radius: 8px; cursor: pointer;
+}
+.filter.is-active { background: rgba(255,255,255,0.06); color: var(--text); }
+.controls__right { justify-self: end; }
+
+.btn { padding: 10px 14px; border: 1px solid var(--border); border-radius: 10px; background: #182046; color: var(--text); cursor: pointer; }
+.btn--primary { background: var(--accent); border-color: transparent; color: #fff; }
+.btn--ghost { background: transparent; }
+.btn:disabled { opacity: 0.65; cursor: not-allowed; }
+
+.task-list-section { margin-top: 12px; }
+.task-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+.task { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 10px; padding: 12px; background: #0f1430; border: 1px solid var(--border); border-radius: 12px; }
+.task__title { margin: 0; }
+.task__title-input { width: 100%; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--border); background: #0f1430; color: var(--text); }
+.task__title-input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(79,124,255,0.25); }
+.task__actions { display: inline-flex; gap: 6px; }
+.task__checkbox { width: 18px; height: 18px; accent-color: var(--accent); }
+.task--completed .task__label { text-decoration: line-through; color: var(--muted); }
+.task__label { display: inline-block; padding: 8px 0; }
+
+.empty-state { text-align: center; color: var(--muted); padding: 18px; border: 1px dashed var(--border); border-radius: 12px; margin-top: 8px; }
+
+.app__footer { width: 100%; max-width: min(920px, 92vw); color: var(--muted); margin: 0 auto 28px; text-align: center; }
+
+.visually-hidden { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; border: 0; clip: rect(0 0 0 0); overflow: hidden; }
+
+@media (max-width: 560px) {
+  .controls { grid-template-columns: 1fr; }
+  .controls__right { justify-self: start; }
+  .progress { grid-template-columns: 1fr; }
+}
+
+
